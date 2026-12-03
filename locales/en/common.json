@@ -183,6 +183,8 @@
     "io": "File error: {{message}}",
     "parse": "Could not read file: {{message}}",
     "newerVersion": "This file was created with a newer version of Devrem",
+    "notPermitted": "No permission to access this file. Choose it from the Open or Save dialog.",
+    "tooLarge": "File is too large (at most {{limit_mb}} MB)",
     "browserMode": "Simulation only runs in the desktop app",
     "unknown": "Unexpected error: {{message}}",
     "noProbes": "Add a voltmeter, ammeter or logic probe to the circuit",

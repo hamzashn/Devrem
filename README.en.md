@@ -16,6 +16,12 @@ Draw your circuit, run it, watch the current flow.
 ![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Language](https://img.shields.io/badge/UI-English%20%7C%20T%C3%BCrk%C3%A7e-F5A524?style=flat-square)
+[![Release](https://img.shields.io/github/v/release/hamzashn/Devrem?style=flat-square&label=Release&color=22D3EE)](https://github.com/hamzashn/Devrem/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/hamzashn/Devrem/total?style=flat-square&label=Downloads&color=A78BFA)](https://github.com/hamzashn/Devrem/releases/latest)
+
+### [⬇️ Download for Windows](https://github.com/hamzashn/Devrem/releases/latest)
+
+<sub>Free · No account needed · Windows 10 / 11 (64-bit)</sub>
 
 [**💻 Installation**](#-installation) ·
 [Features](#-highlights) ·
@@ -143,13 +149,39 @@ current flows as moving dots, LEDs glow and the oscilloscope draws the waveforms
 
 ## 💻 Installation
 
-> [!IMPORTANT]
-> No prebuilt installer (`.exe`) is published at the moment. You install
-> Devrem by **building it from source** yourself. The steps below are written
-> for someone with no programming experience. The first setup takes about
-> **20–30 minutes**, including downloads and the first build.
+### With the installer _(recommended)_
 
-### 1. Install the required tools _(once)_
+1. On the [**Releases page**](https://github.com/hamzashn/Devrem/releases/latest), download the
+   **`Devrem_x.y.z_x64-setup.exe`** file under the latest release.
+2. Double-click the downloaded file and choose the setup language.
+3. When setup finishes, open Devrem from the **Start menu**.
+
+> [!NOTE]
+> Devrem is not yet signed with a code-signing certificate, so on first launch
+> Windows may show a **"Windows protected your PC"** warning. It appears for
+> any new program from an unrecognized publisher. Choose **More info → Run
+> anyway** to continue.
+>
+> To make sure the file hasn't been tampered with, run
+> `Get-FileHash .\Devrem_x.y.z_x64-setup.exe` in PowerShell and compare the
+> SHA-256 value with the one in the release notes.
+
+| File                         | When to use it                                    |
+| ---------------------------- | ------------------------------------------------- |
+| `Devrem_x.y.z_x64-setup.exe` | **For most users** — English/Turkish setup wizard |
+| `Devrem_x.y.z_x64_en-US.msi` | Bulk installation on school or company computers  |
+
+**Updates:** Devrem checks for a new version at startup and updates with one
+click. Updates are digitally signed; a file whose signature can't be verified
+is never installed.
+
+### Building from source
+
+Follow these steps if you want to build the code yourself or contribute. They
+are written for someone with no programming experience. The first setup takes
+about **20–30 minutes**, including downloads and the first build.
+
+#### 1. Install the required tools _(once)_
 
 | #   | Tool                          | Where                                                                                                                         | Note                                                                       |
 | --- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -174,7 +206,7 @@ node --version
 pnpm --version
 ```
 
-### 2. Get the source code
+#### 2. Get the source code
 
 ```powershell
 git clone https://github.com/hamzashn/Devrem.git
@@ -186,7 +218,7 @@ pnpm install
 > If you'd rather not use Git, choose **Code → Download ZIP** on GitHub,
 > extract it, open a terminal in that folder and run `pnpm install`.
 
-### 3. Run it or build an installer
+#### 3. Run it or build an installer
 
 **To try it right away:**
 
@@ -207,11 +239,11 @@ When the build finishes (5–15 minutes the first time), these files are created
 
 | File                                                    | Purpose                                                            |
 | ------------------------------------------------------- | ------------------------------------------------------------------ |
-| `target\release\bundle\nsis\Devrem_0.1.0_x64-setup.exe` | **Installer** — double-click it; Devrem is added to the Start menu |
-| `target\release\bundle\msi\Devrem_0.1.0_x64_en-US.msi`  | An MSI package of the same app                                     |
+| `target\release\bundle\nsis\Devrem_x.y.z_x64-setup.exe` | **Installer** — double-click it; Devrem is added to the Start menu |
+| `target\release\bundle\msi\Devrem_x.y.z_x64_en-US.msi`  | An MSI package of the same app                                     |
 | `target\release\devrem-desktop.exe`                     | The program itself, runs without installing                        |
 
-### Updating
+#### Updating a source build
 
 To get the latest changes, run this in the project folder:
 
@@ -343,7 +375,7 @@ In the [`examples/`](examples/) folder and the in-app gallery:
 
 ## 🧑‍💻 Development
 
-The tools from the [Installation](#-installation) section are all you need to
+The tools from the [Building from source](#building-from-source) section are all you need to
 contribute or change the code.
 
 ```bash
@@ -422,8 +454,9 @@ Details (in Turkish): [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md)
 - [x] Transistors, op-amp, 555, logic gates, flip-flops, 7-segment display
 - [x] SPICE / PNG / SVG / CSV export, example gallery
 - [x] Installer and automatic update infrastructure
-- [ ] Publish a prebuilt installer (release)
-- [ ] New components: transformer, controlled sources, relay, shift register
+- [x] Prebuilt installer (GitHub Releases)
+- [x] Transformer and optocoupler
+- [ ] New components: controlled sources, relay, shift register
 - [ ] Sparse solver for large circuits
 - [ ] Copy / paste, subcircuits
 - [ ] Windows code signing

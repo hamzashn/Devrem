@@ -16,6 +16,12 @@ Devreni çiz, çalıştır, akımın aktığını gör.
 ![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Dil](https://img.shields.io/badge/Aray%C3%BCz-T%C3%BCrk%C3%A7e%20%7C%20English-F5A524?style=flat-square)
+[![Sürüm](https://img.shields.io/github/v/release/hamzashn/Devrem?style=flat-square&label=S%C3%BCr%C3%BCm&color=22D3EE)](https://github.com/hamzashn/Devrem/releases/latest)
+[![İndirme](https://img.shields.io/github/downloads/hamzashn/Devrem/total?style=flat-square&label=%C4%B0ndirme&color=A78BFA)](https://github.com/hamzashn/Devrem/releases/latest)
+
+### [⬇️ Windows için indir](https://github.com/hamzashn/Devrem/releases/latest)
+
+<sub>Ücretsiz · Hesap gerektirmez · Windows 10 / 11 (64 bit)</sub>
 
 [**💻 Kurulum**](#-kurulum) ·
 [Özellikler](#-öne-çıkanlar) ·
@@ -142,13 +148,39 @@ biçimlerini çizer.
 
 ## 💻 Kurulum
 
-> [!IMPORTANT]
-> Şu an hazır bir kurulum dosyası (`.exe`) yayımlanmıyor. Devrem'i kaynak
-> koddan **kendin derleyerek** kurarsın. Aşağıdaki adımlar hiç programlama
-> bilmeyen biri için de yazıldı. İlk kurulum, indirmeler ve ilk derleme dahil
-> yaklaşık **20–30 dakika** sürer.
+### Hazır kurulum dosyasıyla _(önerilen)_
 
-### 1. Gerekli araçları kur _(yalnızca bir kez)_
+1. [**Sürümler sayfasından**](https://github.com/hamzashn/Devrem/releases/latest) en son sürümün altındaki
+   **`Devrem_x.y.z_x64-setup.exe`** dosyasını indir.
+2. İndirdiğin dosyaya çift tıkla ve kurulum dilini seç.
+3. Kurulum bitince Devrem'i **Başlat menüsünden** aç.
+
+> [!NOTE]
+> Devrem henüz kod imzalama sertifikasıyla imzalanmadığı için Windows ilk
+> açılışta **"Windows bilgisayarınızı korudu"** uyarısı gösterebilir. Bu,
+> yayıncısı tanınmayan her yeni program için gösterilir. **Ek bilgi → Yine de
+> çalıştır** ile devam edebilirsin.
+>
+> İndirdiğin dosyanın değiştirilmediğinden emin olmak istersen PowerShell'de
+> `Get-FileHash .\Devrem_x.y.z_x64-setup.exe` çalıştırıp çıkan SHA-256
+> değerini sürüm notlarındakiyle karşılaştır.
+
+| Dosya                        | Ne zaman kullanılır                                          |
+| ---------------------------- | ------------------------------------------------------------ |
+| `Devrem_x.y.z_x64-setup.exe` | **Çoğu kullanıcı için** — Türkçe/İngilizce kurulum sihirbazı |
+| `Devrem_x.y.z_x64_en-US.msi` | Okul veya şirket bilgisayarlarına toplu kurulum              |
+
+**Güncellemeler:** Devrem açılışta yeni sürüm olup olmadığını kontrol eder ve
+tek tıkla güncellenir. Güncellemeler dijital olarak imzalıdır; imzası
+doğrulanmayan bir dosya kurulmaz.
+
+### Kaynak koddan derleme
+
+Kodu kendin derlemek veya geliştirmeye katkıda bulunmak istersen aşağıdaki
+adımları izle. Adımlar hiç programlama bilmeyen biri için de yazıldı; ilk
+kurulum, indirmeler ve ilk derleme dahil yaklaşık **20–30 dakika** sürer.
+
+#### 1. Gerekli araçları kur _(yalnızca bir kez)_
 
 | #   | Araç                          | Nereden                                                                                                                      | Dikkat                                                                                           |
 | --- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -173,7 +205,7 @@ node --version
 pnpm --version
 ```
 
-### 2. Kaynak kodu indir
+#### 2. Kaynak kodu indir
 
 ```powershell
 git clone https://github.com/hamzashn/Devrem.git
@@ -185,7 +217,7 @@ pnpm install
 > Git kullanmak istemezsen GitHub'da **Code → Download ZIP** ile indirip
 > klasöre çıkar, sonra o klasörde terminal açıp `pnpm install` çalıştır.
 
-### 3. Çalıştır veya kurulum dosyası oluştur
+#### 3. Çalıştır veya kurulum dosyası oluştur
 
 **Hemen denemek için:**
 
@@ -206,11 +238,11 @@ Derleme bitince (ilk seferde 5–15 dakika) şu dosyalar oluşur:
 
 | Dosya                                                   | Ne işe yarar                                                     |
 | ------------------------------------------------------- | ---------------------------------------------------------------- |
-| `target\release\bundle\nsis\Devrem_0.1.0_x64-setup.exe` | **Kurulum dosyası** — çift tıkla, Devrem Başlat menüsüne eklenir |
-| `target\release\bundle\msi\Devrem_0.1.0_x64_en-US.msi`  | Aynı uygulamanın MSI kurulum paketi                              |
+| `target\release\bundle\nsis\Devrem_x.y.z_x64-setup.exe` | **Kurulum dosyası** — çift tıkla, Devrem Başlat menüsüne eklenir |
+| `target\release\bundle\msi\Devrem_x.y.z_x64_en-US.msi`  | Aynı uygulamanın MSI kurulum paketi                              |
 | `target\release\devrem-desktop.exe`                     | Kurulum gerektirmeden doğrudan çalışan program                   |
 
-### Güncelleme
+#### Kaynaktan güncelleme
 
 Yeni değişiklikleri almak için proje klasöründe:
 
@@ -342,7 +374,7 @@ Sonra yeni kurulum dosyasını çalıştırman yeterli; eski sürümün üzerine
 
 ## 🧑‍💻 Geliştirme
 
-Katkıda bulunmak veya kodu değiştirmek için [Kurulum](#-kurulum) bölümündeki
+Katkıda bulunmak veya kodu değiştirmek için [Kaynak koddan derleme](#kaynak-koddan-derleme) bölümündeki
 araçlar yeterlidir.
 
 ```bash
@@ -421,8 +453,9 @@ Ayrıntılar: [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md)
 - [x] Transistörler, op-amp, 555, lojik kapılar, flip-flop'lar, 7 segment
 - [x] SPICE / PNG / SVG / CSV dışa aktarımı, örnek galerisi
 - [x] Kurulum paketi ve otomatik güncelleme altyapısı
-- [ ] Hazır kurulum dosyası (sürüm) yayımlama
-- [ ] Yeni bileşenler: transformatör, kontrollü kaynaklar, röle, kaydırmalı yazmaç
+- [x] Hazır kurulum dosyası (GitHub Releases)
+- [x] Transformatör ve optokuplör
+- [ ] Yeni bileşenler: kontrollü kaynaklar, röle, kaydırmalı yazmaç
 - [ ] Büyük devreler için seyrek (sparse) çözücü
 - [ ] Kopyala / yapıştır, alt devreler
 - [ ] Windows kod imzalama

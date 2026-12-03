@@ -6,7 +6,6 @@ import "./i18n";
 import "./index.css";
 import App from "./App";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { writePng, writeSpice, writeSvg } from "./lib/export";
 import { fitToContent } from "./lib/view";
 import { useEditor } from "./store/editor";
 import { useSettings } from "./store/settings";
@@ -23,9 +22,6 @@ if (import.meta.env.DEV) {
       stopSimulation,
       runAnalysis,
       fitToContent,
-      writePng,
-      writeSpice,
-      writeSvg,
     },
   });
 }

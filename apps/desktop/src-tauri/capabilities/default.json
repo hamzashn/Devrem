@@ -6,7 +6,7 @@
   "permissions": [
     "core:default",
     "core:window:allow-set-title",
-    "dialog:default",
+    "dialog:allow-ask",
     "updater:default",
     "process:allow-restart"
   ]

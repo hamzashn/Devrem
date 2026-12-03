@@ -21,6 +21,15 @@ apps/web/AGENTS.md
 # Tauri
 apps/desktop/src-tauri/gen/
 
+# Kurulum dosyaları ve sürüm çıktıları (GitHub Releases'a yüklenir, depoya değil)
+*.exe
+*.msi
+*.msix
+*.sig
+*.zip
+*.7z
+latest.json
+
 # Gizli anahtarlar ve sertifikalar (asla depoya eklenmemeli)
 .tauri/
 *.key

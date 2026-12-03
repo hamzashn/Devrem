@@ -141,6 +141,14 @@ pub enum DocumentError {
 
     #[error("dosya daha yeni bir Devrem sürümüyle oluşturulmuş (format {version})")]
     NewerVersion { version: u32 },
+
+    /// Yol, kullanıcının dosya penceresinde seçtiği bir yol değil ya da
+    /// uzantısı bu işlem için uygun değil.
+    #[error("bu dosyaya erişim izni yok")]
+    NotPermitted,
+
+    #[error("dosya çok büyük (en fazla {limit_mb} MB)")]
+    TooLarge { limit_mb: u64 },
 }
 
 impl Document {

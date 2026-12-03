@@ -1,5 +1,4 @@
 /** Şemayı ve sonuçları dışa aktarma: SPICE, PNG, SVG, CSV. */
-import { save } from "@tauri-apps/plugin-dialog";
 import { Context as SvgContext } from "svgcanvas";
 import i18n from "../i18n";
 import { componentBounds } from "../editor/library";
@@ -8,20 +7,22 @@ import type { CircuitDocument } from "../editor/types";
 import { GRID, useEditor } from "../store/editor";
 import { showNotice } from "../store/notice";
 import { describeError } from "./errors";
-import { exportSpice, isTauri, writeBinaryFile, writeTextFile } from "./ipc";
+import {
+  exportSpice,
+  isTauri,
+  pickSavePath,
+  writeBinaryFile,
+  writeTextFile,
+  type FileKind,
+} from "./ipc";
 
 /** Dışa aktarılan görüntüde bir ızgara biriminin piksel karşılığı. */
 const EXPORT_SCALE = 24;
 const MARGIN = 2;
 
-async function pickPath(extension: string, label: string): Promise<string | null> {
-  const { doc } = useEditor.getState();
-  const path = await save({
-    filters: [{ name: label, extensions: [extension] }],
-    defaultPath: `${doc.meta.name}.${extension}`,
-  });
-  if (!path) return null;
-  return path.toLowerCase().endsWith(`.${extension}`) ? path : `${path}.${extension}`;
+/** Kaydet penceresini gösterir; dosya adı uzantısız verilir, Rust ekler. */
+function pickPath(kind: FileKind, fileName = useEditor.getState().doc.meta.name) {
+  return pickSavePath(kind, fileName);
 }
 
 async function run(task: () => Promise<string | null>) {
@@ -122,18 +123,18 @@ export async function writeSvg(path: string, doc = useEditor.getState().doc) {
   await writeTextFile(path, svg.getSerializedSvg(true));
 }
 
-function exportWith(extension: string, label: string, write: (path: string) => Promise<void>) {
+function exportWith(kind: FileKind, write: (path: string) => Promise<void>) {
   return run(async () => {
-    const path = await pickPath(extension, label);
+    const path = await pickPath(kind);
     if (!path) return null;
     await write(path);
     return path;
   });
 }
 
-export const exportSpiceFile = () => exportWith("cir", "SPICE netlist", (p) => writeSpice(p));
-export const exportPng = () => exportWith("png", "PNG", (p) => writePng(p));
-export const exportSvg = () => exportWith("svg", "SVG", (p) => writeSvg(p));
+export const exportSpiceFile = () => exportWith("spice", (p) => writeSpice(p));
+export const exportPng = () => exportWith("png", (p) => writePng(p));
+export const exportSvg = () => exportWith("svg", (p) => writeSvg(p));
 
 /** Sütunlardan CSV metni üretir (ondalık ayırıcı nokta, ayraç virgül). */
 export function toCsv(headers: string[], columns: number[][]): string {
@@ -147,13 +148,9 @@ export function toCsv(headers: string[], columns: number[][]): string {
 export function exportCsv(name: string, headers: string[], columns: number[][]) {
   return run(async () => {
     const { doc } = useEditor.getState();
-    const path = await save({
-      filters: [{ name: "CSV", extensions: ["csv"] }],
-      defaultPath: `${doc.meta.name} - ${name}.csv`,
-    });
+    const path = await pickPath("csv", `${doc.meta.name} - ${name}`);
     if (!path) return null;
-    const file = path.toLowerCase().endsWith(".csv") ? path : `${path}.csv`;
-    await writeTextFile(file, toCsv(headers, columns));
-    return file;
+    await writeTextFile(path, toCsv(headers, columns));
+    return path;
   });
 }

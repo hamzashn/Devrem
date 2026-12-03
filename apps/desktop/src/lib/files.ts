@@ -1,16 +1,14 @@
-import { ask, open, save } from "@tauri-apps/plugin-dialog";
+import { ask } from "@tauri-apps/plugin-dialog";
 import i18n from "../i18n";
 import { emptyDocument } from "../editor/types";
 import { loadDocument, markSaved, useEditor } from "../store/editor";
 import { stopSimulation } from "../store/sim";
 import { showNotice } from "../store/notice";
-import { isTauri, openDocumentFile, saveDocumentFile } from "./ipc";
+import { isTauri, pickOpenDocument, pickSavePath, saveDocumentFile } from "./ipc";
 import { describeError } from "./errors";
 import type { Example } from "./examples";
 import { fitToContent } from "./view";
 import { closeGallery } from "../store/ui";
-
-const FILTERS = [{ name: "Devrem", extensions: ["dvrm"] }];
 
 function baseName(path: string): string {
   const file = path.split(/[\\/]/).pop() ?? path;
@@ -41,12 +39,11 @@ export async function openExample(example: Example) {
 
 export async function openDocument() {
   if (!isTauri() || !(await confirmDiscard())) return;
-  const path = await open({ filters: FILTERS, multiple: false, directory: false });
-  if (!path) return;
   try {
-    const doc = await openDocumentFile(path);
+    const opened = await pickOpenDocument();
+    if (!opened) return;
     await stopSimulation();
-    loadDocument(doc, path);
+    loadDocument(opened.document, opened.path);
   } catch (e) {
     showNotice("error", describeError(e));
   }
@@ -56,14 +53,13 @@ export async function openDocument() {
 export async function saveDocument(saveAs = false): Promise<boolean> {
   if (!isTauri()) return false;
   const { doc, filePath } = useEditor.getState();
-  let path = filePath;
-  if (!path || saveAs) {
-    path = await save({ filters: FILTERS, defaultPath: `${doc.meta.name}.dvrm` });
-    if (!path) return false;
-    if (!/\.dvrm$/i.test(path)) path += ".dvrm";
-  }
-  const name = baseName(path);
   try {
+    let path = filePath;
+    if (!path || saveAs) {
+      path = await pickSavePath("document", doc.meta.name);
+      if (!path) return false;
+    }
+    const name = baseName(path);
     await saveDocumentFile(path, { ...doc, meta: { ...doc.meta, name } });
     markSaved(path, name);
     showNotice("info", i18n.t("notices.saved", { name }));

@@ -2,13 +2,13 @@
 //!
 //! Arayüzle Rust çekirdeği arasındaki IPC komutları burada tanımlanır.
 
+mod files;
 mod session;
 
-use devrem_core::{CircuitError, Document, DocumentError};
+use devrem_core::{CircuitError, Document};
 use devrem_sim::{AcResult, DcSweepResult, Frame, Simulator, Topology};
 use serde::Serialize;
 use session::{Session, SimEvent};
-use std::path::PathBuf;
 use std::sync::Mutex;
 use tauri::State;
 use tauri::ipc::Channel;
@@ -31,49 +31,12 @@ fn app_info() -> AppInfo {
     }
 }
 
-// ---------------------------------------------------------------- Dosyalar
-
-#[tauri::command]
-fn open_document(path: PathBuf) -> Result<Document, DocumentError> {
-    let text = std::fs::read_to_string(&path).map_err(|e| DocumentError::Io {
-        message: e.to_string(),
-    })?;
-    Document::from_json(&text)
-}
-
-#[tauri::command]
-fn save_document(path: PathBuf, document: Document) -> Result<(), DocumentError> {
-    std::fs::write(&path, document.to_json()).map_err(|e| DocumentError::Io {
-        message: e.to_string(),
-    })
-}
+// ---------------------------------------------------------------- Dışa aktarma
 
 /// Belgenin SPICE netlist karşılığı.
 #[tauri::command]
 fn export_spice(document: Document) -> Result<String, CircuitError> {
     devrem_sim::spice::to_spice(&document)
-}
-
-/// Metin dosyası yazar (SPICE, SVG, CSV).
-#[tauri::command]
-fn write_text_file(path: PathBuf, contents: String) -> Result<(), DocumentError> {
-    std::fs::write(&path, contents).map_err(|e| DocumentError::Io {
-        message: e.to_string(),
-    })
-}
-
-/// Base64 ile kodlanmış ikili dosya yazar (PNG).
-#[tauri::command]
-fn write_binary_file(path: PathBuf, base64: String) -> Result<(), DocumentError> {
-    use base64::Engine;
-    let bytes = base64::engine::general_purpose::STANDARD
-        .decode(base64)
-        .map_err(|e| DocumentError::Io {
-            message: e.to_string(),
-        })?;
-    std::fs::write(&path, bytes).map_err(|e| DocumentError::Io {
-        message: e.to_string(),
-    })
 }
 
 // -------------------------------------------------------------- Simülasyon
@@ -175,16 +138,18 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .manage(SimState::default())
+        .manage(files::FileGrants::default())
         .invoke_handler(tauri::generate_handler![
             app_info,
-            open_document,
-            save_document,
+            files::pick_open_document,
+            files::pick_save_path,
+            files::save_document,
+            files::write_text_file,
+            files::write_binary_file,
             sim_start,
             sim_stop,
             sim_set_control,
             export_spice,
-            write_text_file,
-            write_binary_file,
             sim_set_time_scale,
             sim_dc,
             sim_ac,

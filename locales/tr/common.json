@@ -183,6 +183,8 @@
     "io": "Dosya hatası: {{message}}",
     "parse": "Dosya okunamadı: {{message}}",
     "newerVersion": "Bu dosya Devrem'in daha yeni bir sürümüyle oluşturulmuş",
+    "notPermitted": "Bu dosyaya erişim izni yok. Dosyayı Aç veya Kaydet penceresinden seç.",
+    "tooLarge": "Dosya çok büyük (en fazla {{limit_mb}} MB)",
     "browserMode": "Simülasyon yalnızca masaüstü uygulamasında çalışır",
     "unknown": "Beklenmeyen hata: {{message}}",
     "noProbes": "Analiz için devreye voltmetre, ampermetre veya lojik prob ekle",

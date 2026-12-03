@@ -72,8 +72,23 @@ export async function getAppInfo(): Promise<AppInfo | null> {
   return invoke<AppInfo>("app_info");
 }
 
-export function openDocumentFile(path: string) {
-  return invoke<CircuitDocument>("open_document", { path });
+/** Dosya türü; kaydet penceresinin süzgecini ve izinli yazma komutunu belirler. */
+export type FileKind = "document" | "spice" | "png" | "svg" | "csv";
+
+/**
+ * "Aç" penceresini gösterir ve seçilen belgeyi okur. Pencere Rust tarafında
+ * açılır; arayüz diskten yalnızca kullanıcının seçtiği dosyayı okuyabilir.
+ */
+export function pickOpenDocument() {
+  return invoke<{ path: string; document: CircuitDocument } | null>("pick_open_document");
+}
+
+/**
+ * "Kaydet" penceresini gösterir. Dönen yol yazma komutlarında kullanılabilir;
+ * başka bir yola yazma isteği Rust tarafında reddedilir.
+ */
+export function pickSavePath(kind: FileKind, fileName: string) {
+  return invoke<string | null>("pick_save_path", { kind, fileName });
 }
 
 export function saveDocumentFile(path: string, document: CircuitDocument) {
