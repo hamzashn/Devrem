@@ -3,6 +3,20 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) önerisine,
 sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/) kurallarına uyar.
 
+## [0.2.0] — 2026-12-03
+
+İlk herkese açık sürüm: Windows kurulum dosyası GitHub Releases'ta.
+
+### Güvenlik
+
+- Dosya pencereleri Rust tarafında açılıyor. Uygulama yalnızca kullanıcının
+  Aç / Kaydet penceresinde seçtiği dosyaya, türüne uygun uzantıyla yazabilir.
+- Açılan `.dvrm` dosyaları için 20 MB üst sınır.
+
+### Değişenler
+
+- README: hazır kurulum dosyasıyla kurulum adımları.
+
 ## [0.1.0] — Yayımlanmadı
 
 İlk sürüm.
